@@ -49,7 +49,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-traces
@@ -71,7 +71,7 @@ jobs:
       - run: npm run build
       # Missing baselines are created (and uploaded below) instead of failing; existing ones are compared.
       - run: npm run e2e:visual -- --update-snapshots=missing
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: visual-baselines-and-diffs
@@ -94,7 +94,7 @@ jobs:
       - run: npm run build
       # Mobile emulation on Home and a Results page; every category must score 90 or higher.
       - run: npm run lighthouse
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-reports
